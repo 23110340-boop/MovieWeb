@@ -1,0 +1,17 @@
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\controller\StreamController.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\controller\MovieController.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\model\User.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\model\Video.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\patterns\decorator\VideoDisplay.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\patterns\decorator\AdDecorator.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\repository\VideoRepository.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\patterns\decorator\BasicVideoDisplay.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\MovieApplication.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\patterns\decorator\VideoDecorator.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\controller\AuthController.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\patterns\decorator\SubtitleDecorator.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\DataInitializer.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\patterns\proxy\RealVideoPlayer.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\patterns\proxy\VideoPlayer.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\patterns\proxy\ProxyVideoPlayer.java
+D:\LTWEBOOP\movieweb\src\main\java\com\example\movie\repository\UserRepository.java

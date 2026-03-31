@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Trang chủ - MovieStream</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #141414; 
+            color: #fff; 
+            -webkit-font-smoothing: antialiased;
+        }
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            position: fixed; top: 0; width: 100%; z-index: 100; transition: background 0.3s;
+        }
+        .logo { font-size: 2.2rem; font-weight: 700; color: #E50914; text-transform: uppercase; letter-spacing: 1px;}
+        .user-nav { display: flex; align-items: center; gap: 20px; }
+        .user-nav .greeting { font-size: 1rem; color: #e5e5e5; }
+        .badge {
+            padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .badge-premium { background: linear-gradient(45deg, #f9d423, #ff4e50); color: #fff;}
+        .badge-basic { background: #555; color: #fff; }
+        .logout-btn {
+            color: #fff; border: 1px solid #fff; padding: 8px 20px; border-radius: 4px;
+            text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: all 0.3s;
+        }
+        .logout-btn:hover { background: #fff; color: #141414; }
+        
+        .hero {
+            height: 75vh;
+            background: url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/top/cover no-repeat;
+            position: relative;
+            display: flex; align-items: center; padding: 0 50px;
+        }
+        .hero-overlay {
+            position: absolute; top:0; left:0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(20,20,20,1) 0%, rgba(20,20,20,0.4) 50%, rgba(20,20,20,0) 100%),
+                        linear-gradient(to top, rgba(20,20,20,1) 0%, transparent 20%);
+        }
+        .hero-content { position: relative; z-index: 10; max-width: 600px; margin-top: 50px;}
+        .hero-title { font-size: 4.5rem; font-weight: 700; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.6); line-height: 1.1;}
+        .hero-desc { font-size: 1.2rem; color: #fff; margin-bottom: 30px; line-height: 1.6; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+
+        main { padding: 20px 50px 50px; position: relative; z-index: 10; margin-top: -80px; }
+        .section-title { font-size: 1.6rem; font-weight: 600; margin-bottom: 25px; color: #e5e5e5; }
+        
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .movie-card {
+            background: #222; border-radius: 8px; overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            display: flex; flex-direction: column;
+        }
+        .movie-card:hover {
+            transform: scale(1.05) translateY(-5px);
+            z-index: 20;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+        }
+        .movie-poster {
+            height: 160px;
+            background: linear-gradient(135deg, #1f4037 0%, #99f2c8 100%);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .movie-poster-2 { background: linear-gradient(135deg, #654ea3 0%, #eaafc8 100%); }
+        .movie-poster-3 { background: linear-gradient(135deg, #f12711 0%, #f5af19 100%); }
+        .movie-poster-4 { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        
+        .movie-icon { font-size: 3rem; opacity: 0.6; }
+        .movie-info { padding: 20px; flex-grow:1; display:flex; flex-direction:column; justify-content: space-between;}
+        .movie-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 15px; color: #fff; }
+        .movie-meta { display: flex; justify-content: space-between; align-items: center; }
+        .movie-type { font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 4px; }
+        .type-premium { border: 1px solid #f9d423; color: #f9d423; }
+        .type-free { border: 1px solid #4CAF50; color: #4CAF50; }
+        .play-btn {
+            background: #E50914; color: white; border: none; padding: 8px 18px; border-radius: 4px;
+            font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+            transition: background 0.3s, transform 0.1s;
+        }
+        .play-btn:hover { background: #f40612; }
+        .play-btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">MovieStream</div>
+        <div class="user-nav">
+            <div class="greeting">
+                Xin chào, <b th:text="${user.username}" style="color:#fff;"></b>
+                <span th:class="'badge ' + (${user.premium} ? 'badge-premium' : 'badge-basic')" 
+                      th:text="${user.premium} ? 'PREMIUM' : 'BASIC'"></span>
+            </div>
+            <a th:href="@{/logout}" class="logout-btn">Đăng xuất</a>
+        </div>
+    </header>
+    
+    <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Khám phá điện ảnh đỉnh cao</h1>
+            <p class="hero-desc">Thưởng thức hàng ngàn bộ phim bom tấn, phim độc quyền và các show truyền hình hấp dẫn nhất thị trường với chất lượng 4K HDR cùng âm thanh sống động.</p>
+        </div>
+    </div>
+
+    <main>
+        <h2 class="section-title">Danh sách Phim thịnh hành</h2>
+        <div th:if="${videos.empty}" style="color: #999; font-style: italic; font-size: 1.1rem;">
+            <p>Hiện chưa có video nào trong hệ thống cơ sở dữ liệu.</p>
+        </div>
+        
+        <div class="movie-grid">
+            <div class="movie-card" th:each="video, iterStat : ${videos}">
+                <div th:class="'movie-poster movie-poster-' + (${iterStat.index % 4 + 1})">
+                    <div class="movie-icon">🎬</div>
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title" th:text="${video.title}">Tên phim</h3>
+                    <div class="movie-meta">
+                        <span th:class="'movie-type ' + (${video.premium} ? 'type-premium' : 'type-free')" 
+                              th:text="${video.premium} ? 'Premium' : 'Miễn Phí'"></span>
+                        <a class="play-btn" th:href="@{/watch/{id}(id=${video.id})}">▶ Xem Phim</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

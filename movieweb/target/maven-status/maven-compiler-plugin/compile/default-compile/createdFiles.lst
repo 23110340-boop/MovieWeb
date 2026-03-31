@@ -1,0 +1,17 @@
+com\example\movie\patterns\decorator\BasicVideoDisplay.class
+com\example\movie\controller\MovieController.class
+com\example\movie\MovieApplication.class
+com\example\movie\repository\UserRepository.class
+com\example\movie\model\User.class
+com\example\movie\patterns\proxy\RealVideoPlayer.class
+com\example\movie\patterns\decorator\AdDecorator.class
+com\example\movie\controller\StreamController.class
+com\example\movie\patterns\proxy\VideoPlayer.class
+com\example\movie\patterns\decorator\VideoDecorator.class
+com\example\movie\DataInitializer.class
+com\example\movie\patterns\decorator\SubtitleDecorator.class
+com\example\movie\patterns\decorator\VideoDisplay.class
+com\example\movie\repository\VideoRepository.class
+com\example\movie\model\Video.class
+com\example\movie\controller\AuthController.class
+com\example\movie\patterns\proxy\ProxyVideoPlayer.class
